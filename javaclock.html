@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zodiac Clock</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+
+
+#clock {
+    position: relative;
+    width: min(90vw, 800px);
+    aspect-ratio: 1 / 1;
+}
+
+
+.animal {
+    position: absolute;
+    width: 16%; 
+    height: 16%;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+
+
+.hand {
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    width: 4px;
+    background-color: #2d2428;
+    transform-origin: bottom;
+    border-radius: 5px;
+    z-index: 3;
+}
+
+#hours {
+    height: 20%;
+}
+
+#minutes {
+    height: 30%;
+}
+
+#seconds {
+    height: 35%;
+    width: 2px;
+    background-color: rgb(120, 73, 30);
+}
+
+
+
+#center {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background-color: #2d2428;
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="clock">
+
+    <div class="hand" id="hours"></div>
+    <div class="hand" id="minutes"></div>
+    <div class="hand" id="seconds"></div>
+
+    <div id="center"></div>
+
+</div>
+
+<script>
+
+
+
+const photos = [
+    "IMG_7889.jpg",
+    "IMG_7890.jpg",
+    "IMG_7891.jpg",
+    "IMG_7892.jpg",
+    "IMG_7893.jpg",
+    "IMG_7895.jpg",
+    "IMG_7896.jpg",
+    "IMG_7897.jpg",
+    "IMG_7898.jpg",
+    "IMG_7888.jpg",
+    "IMG_7894.jpg",
+    "IMG_7887_副本.jpg"
+];
+
+
+
+const clock = document.getElementById("clock");
+
+
+
+for (let i = 0; i < 12; i++) {
+
+    const img = document.createElement("img");
+
+    img.src = photos[i];
+
+    img.className = "animal";
+
+    img.alt = "Animal clock number " + (i + 1);
+
+   
+
+    const angle = (i * 30 - 90) * Math.PI / 180;
+
+
+
+    const radius = 40;
+
+
+
+ const x = 50 + radius * Math.cos(angle);
+    const y = 50 + radius * Math.sin(angle);
+
+img.style.left = x + "%";
+    img.style.top = y + "%";
+
+
+
+    clock.appendChild(img);
+
+}
+
+// 4. Find clock hands
+
+const hoursHand = document.getElementById("hours");
+const minutesHand = document.getElementById("minutes");
+const secondsHand = document.getElementById("seconds");
+
+// 5. Update clock
+
+function updateClock() {
+
+    const now = new Date();
+
+    const hours = now.getHours();
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+    const milliseconds = now.getMilliseconds();
+
+   
+
+    const secondAngle = seconds * 6 + milliseconds * 0.006;
+
+    const minuteAngle = minutes * 6 + seconds * 0.1;
+
+    const hourAngle = (hours % 12) * 30 + minutes * 0.5;
+
+
+
+    hoursHand.style.transform =
+        `rotate(${hourAngle}deg)`;
+
+    minutesHand.style.transform =
+        `rotate(${minuteAngle}deg)`;
+
+    secondsHand.style.transform =
+        `rotate(${secondAngle}deg)`;
+
+}
+
+
+
+updateClock();
+
+setInterval(updateClock, 50);
+
+</script>
+
+</body>
+</html>
